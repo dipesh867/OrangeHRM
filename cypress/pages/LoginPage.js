@@ -5,6 +5,7 @@ class LoginPage {
     loginButton = 'button[type="submit"]';
     alertErrorMessage = '.oxd-alert-content-text';
 
+
     visit() {
         cy.visit('/web/index.php/auth/login');
     }
@@ -26,7 +27,7 @@ class LoginPage {
     }
 
     fieldError(label) {
-        return cy.contains('.oxd-input-group', label).find('.oxd-input-field-error-message');
+        return cy.xpath(`//input[@name='${label}']/parent::div/following-sibling::span`)
     }
 
     login(username, password) {

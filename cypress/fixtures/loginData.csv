@@ -1,0 +1,8 @@
+scenario,title,username,password,expectedUrl,alertError,usernameError,passwordError
+missing,Missing username and Password,,,/auth/login,,Required,Required
+missing,Missing username ,,admin123,/auth/login,,Required,
+missing,Missing Password,Admin,,/auth/login,,,Required
+invalid,Invalid Username,wrongUser,admin123,/auth/login,Invalid credentials,,
+invalid,Invalid Password,Admin,wrongPassword,/auth/login,Invalid credentials,,
+invalid,Invalid Username and Password,wrongUser,wrongPassword,/auth/login,Invalid credentials,,
+valid,Valid Login ,Admin,admin123,/dashboard/index,,,

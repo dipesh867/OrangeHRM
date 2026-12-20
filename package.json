@@ -20,6 +20,8 @@
   "homepage": "https://github.com/dipesh867/OrangeHRM#readme",
   "devDependencies": {
     "@cypress/xpath": "^2.0.3",
-    "cypress": "^16.6.0"
+    "csv-parse": "^7.0.3",
+    "cypress": "^16.6.0",
+    "cypress-xpath": "^2.0.1"
   }
 }

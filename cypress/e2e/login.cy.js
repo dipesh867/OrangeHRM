@@ -1,5 +1,6 @@
 import LoginPage from '../pages/LoginPage';
-import { validLogin, invalidLogin, missingLogin } from '../fixtures/loginData';
+
+const loginData = Cypress.expose('loginData');
 
 describe('OrangeHRM Login Tests', () => {
     const loginPage = new LoginPage();
@@ -8,41 +9,31 @@ describe('OrangeHRM Login Tests', () => {
         loginPage.visit();
     });
 
-    missingLogin.forEach((user, index) => {
-        it(`Missing field validation ${index + 1}`, () => {
+    loginData.forEach((user) => {
+        it(user.title, () => {
             loginPage.login(user.username, user.password);
 
-            if (user.usernameError) {
-                loginPage.fieldError('Username').should('have.text', user.usernameError);
-            } else {
-                loginPage.fieldError('Username').should('not.exist');
+            if (user.scenario === 'missing') {
+                if (user.usernameError) {
+                    loginPage.fieldError('username').should('have.text', user.usernameError);
+                } else {
+                    loginPage.fieldError('username').should('not.exist');
+                }
+
+                if (user.passwordError) {
+                    loginPage.fieldError('password').should('have.text', user.passwordError);
+                } else {
+                    loginPage.fieldError('password').should('not.exist');
+                }
             }
 
-            if (user.passwordError) {
-                loginPage.fieldError('Password').should('have.text', user.passwordError);
-            } else {
-                loginPage.fieldError('Password').should('not.exist');
+            if (user.scenario === 'invalid') {
+                loginPage.alertError().should('be.visible').and('have.text', user.alertError);
             }
-
-            cy.url().should('include', '/auth/login');
-        });
-    });
-
-    invalidLogin.forEach((user, index) => {
-        it(`Invalid Login Scenario ${index + 1}`, () => {
-            loginPage.login(user.username, user.password);
-
-            loginPage.alertError().should('be.visible').and('have.text', user.error);
-            cy.url().should('include', '/auth/login');
-        });
-    });
-
-    validLogin.forEach((user) => {
-        it(`Valid Login - ${user.username}`, () => {
-            loginPage.login(user.username, user.password);
-
+            if (user.scenario === 'valid') {
+                cy.get('.oxd-topbar-header-breadcrumb').should('contain', 'Dashboard');
+            }
             cy.url().should('include', user.expectedUrl);
-            cy.get('.oxd-topbar-header-breadcrumb').should('contain', 'Dashboard');
         });
     });
 });
