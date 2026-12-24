@@ -4,10 +4,10 @@
   cy.get('input[name="password"]').type(password);
   cy.get('button[type="submit"]').click();
   cy.url().should('include', '/dashboard/index');
-  cy.get('.oxd-sidepanel', { timeout: 10000 }).should('be.visible');
+  cy.get('.oxd-sidepanel').should('be.visible');
 });
 
 Cypress.Commands.add('sideBar', (menuName) => {
   cy.login();
-  cy.contains('.oxd-main-menu-item--name', menuName, { timeout: 10000 }).click();
+  cy.contains('.oxd-main-menu-item--name', menuName).click();
 });

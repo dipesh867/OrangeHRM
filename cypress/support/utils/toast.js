@@ -1,5 +1,5 @@
 export const assertToast = (message) => {
-  cy.contains('.oxd-toast', message, { timeout: 10000 }).should('be.visible');
+  cy.contains('.oxd-toast', message).should('be.visible');
 };
 
 export const assertSuccessToast = (message = 'Successfully') => {

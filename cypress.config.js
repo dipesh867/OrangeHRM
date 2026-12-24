@@ -4,8 +4,6 @@ const { join } = require("node:path");
 const { parse } = require("csv-parse/sync");
 
 module.exports = defineConfig({
-  defaultCommandTimeout: 8000,
-  requestTimeout: 30000,
   e2e: {
     baseUrl: "https://opensource-demo.orangehrmlive.com",
     setupNodeEvents(on, config) {
