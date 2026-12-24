@@ -1,0 +1,70 @@
+{
+  "requiredMessage": "Required",
+  "alreadyExistsMessage": "Already exists",
+  "exceedMessage": "Should not exceed 250 characters",
+  "screens": {
+    "personalDetails": "Personal Details",
+    "contactDetails": "Contact Details",
+    "job": "Job"
+  },
+  "types": {
+    "textOrNumber": "Text or Number",
+    "dropDown": "Drop Down"
+  },
+  "add": {
+    "positive": {
+      "prefix": "QA_CF_ADD_",
+      "screen": "Personal Details",
+      "type": "Text or Number"
+    },
+    "dropDown": {
+      "prefix": "QA_CF_DD_",
+      "screen": "Job",
+      "type": "Drop Down",
+      "selectOptions": "Alpha,Beta,Gamma"
+    },
+    "cancel": {
+      "prefix": "QA_CF_ADD_CANCEL_",
+      "screen": "Contact Details",
+      "type": "Text or Number"
+    },
+    "duplicate": {
+      "prefix": "QA_CF_DUP_",
+      "screen": "Personal Details",
+      "type": "Text or Number"
+    }
+  },
+  "edit": {
+    "positive": {
+      "prefix": "QA_CF_EDIT_",
+      "screenBefore": "Personal Details",
+      "screenAfter": "Contact Details",
+      "typeBefore": "Text or Number",
+      "typeAfter": "Drop Down",
+      "selectOptions": "One,Two,Three",
+      "updatedSuffix": "_UPDATED"
+    },
+    "cancel": {
+      "prefix": "QA_CF_EDIT_CANCEL_",
+      "screen": "Personal Details",
+      "type": "Text or Number",
+      "updatedSuffix": "_UPDATED"
+    },
+    "required": {
+      "prefix": "QA_CF_EDIT_REQ_"
+    },
+    "duplicate": {
+      "prefix": "QA_CF_EDIT_DUP_",
+      "screen": "Personal Details",
+      "type": "Text or Number"
+    }
+  },
+  "delete": {
+    "cancel": {
+      "prefix": "QA_CF_DEL_CANCEL_"
+    },
+    "positive": {
+      "prefix": "QA_CF_DEL_"
+    }
+  }
+}

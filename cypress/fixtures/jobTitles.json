@@ -1,0 +1,54 @@
+{
+  "add": {
+    "positive": {
+      "prefix": "QA_ADD_",
+      "description": "Created from positive case",
+      "note": "Positive note"
+    },
+    "cancel": {
+      "prefix": "QA_ADD_CANCEL_",
+      "description": "Should not be saved"
+    },
+    "empty": {
+      "requiredMessage": "Required"
+    },
+    "duplicate": {
+      "prefix": "QA_DUP_",
+      "existsMessage": "Already exists"
+    }
+  },
+  "edit": {
+    "positive": {
+      "prefix": "QA_EDIT_",
+      "descriptionBefore": "Before update",
+      "descriptionAfter": "After update",
+      "noteAfter": "Updated note",
+      "updatedSuffix": "_UPDATED"
+    },
+    "cancel": {
+      "prefix": "QA_EDIT_CANCEL_",
+      "description": "Should not be saved",
+      "updatedSuffix": "_UPDATED"
+    },
+    "empty": {
+      "prefix": "QA_EDIT_REQ_",
+      "requiredMessage": "Required"
+    }
+  },
+  "delete": {
+    "cancel": {
+      "prefix": "QA_DEL_CANCEL_"
+    },
+    "positive": {
+      "prefix": "QA_DEL_"
+    }
+  },
+  "crud": {
+    "prefix": "QA_",
+    "description": "Test description",
+    "note": "Test note",
+    "updatedDescription": "Updated description",
+    "updatedNote": "Updated note",
+    "updatedSuffix": "_Updated"
+  }
+}
