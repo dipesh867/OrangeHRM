@@ -1,3 +1,5 @@
+import { waitFor } from '../../utils/intercept';
+
 class CustomFieldsPage {
   addButton = "//button[normalize-space()='Add']";
   fieldNameInput = "//label[text()='Field Name']/../following-sibling::div//input";
@@ -51,7 +53,7 @@ class CustomFieldsPage {
 
   clickCancel() {
     cy.xpath(this.cancelButton).click();
-    cy.wait('@loadCustomFields');
+    waitFor('@loadCustomFields');
   }
 
   fillCustomFieldForm({ fieldName, screen, type, selectOptions }) {
@@ -89,14 +91,14 @@ class CustomFieldsPage {
     this.clickEdit(fieldName);
     this.fillCustomFieldForm(field);
     this.clickSave();
-    cy.wait('@loadCustomFields');
+    waitFor('@loadCustomFields');
     this.waitForListPage();
   }
 
   deleteCustomField(fieldName) {
     this.clickDelete(fieldName);
     this.confirmDelete();
-    cy.wait('@loadCustomFields');
+    waitFor('@loadCustomFields');
   }
 
   assertFieldVisible(fieldName) {
@@ -114,7 +116,7 @@ class CustomFieldsPage {
         cy.get('.oxd-pagination-page-item--page')
           .filter((_, el) => el.innerText.trim() === '1')
           .click();
-        cy.wait('@loadCustomFields');
+        waitFor('@loadCustomFields');
       }
     });
   }
@@ -142,7 +144,7 @@ class CustomFieldsPage {
 
         if (next.length) {
           cy.wrap(next).click();
-          cy.wait('@loadCustomFields');
+          waitFor('@loadCustomFields');
           checkPage();
           return;
         }

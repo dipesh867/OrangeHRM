@@ -1,6 +1,7 @@
 import PimActions from '../../support/actions/PimActions';
-import CustomFieldsPage from '../../pages/PIM/CustomFieldsPage';
+import CustomFieldsPage from '../../support/pages/PIM/CustomFieldsPage';
 import data from '../../fixtures/customFields.json';
+import { waitFor } from '../../support/utils/intercept';
 
 describe('PIM - Configuration - Custom Fields', () => {
   const pimActions = new PimActions();
@@ -10,7 +11,7 @@ describe('PIM - Configuration - Custom Fields', () => {
   beforeEach(() => {
     customFieldsPage.interceptList();
     pimActions.goToCustomFields();
-    cy.wait('@loadCustomFields');
+    waitFor('@loadCustomFields');
   });
 
   describe('Add Custom Field', () => {

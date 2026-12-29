@@ -1,0 +1,24 @@
+{
+  "post": {
+    "textPrefix": "QA_BUZZ_TEXT_",
+    "bothPrefix": "QA_BUZZ_BOTH_",
+    "imageFile": "cypress/fixtures/data1.png",
+    "updatedSuffix": "_UPDATED"
+  },
+  "comment": {
+    "postPrefix": "QA_BUZZ_COMMENT_",
+    "text": "QA comment"
+  },
+  "like": {
+    "postPrefix": "QA_BUZZ_LIKE_"
+  },
+  "share": {
+    "postPrefix": "QA_BUZZ_SHARE_",
+    "text": "QA share"
+  },
+  "filters": {
+    "mostRecent": "Most Recent Posts",
+    "mostLiked": "Most Liked Posts",
+    "mostCommented": "Most Commented Posts"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "requiredMessage": "Required",
+  "alreadyExistsMessage": "Already exists",
+  "searchNotFoundName": "ZZZ_NOT_EXISTING_EVENT_12345",
+  "add": {
+    "positive": {
+      "prefix": "QA_CE_ADD_",
+      "description": "Claim event for add test"
+    },
+    "empty": {
+      "prefix": "QA_CE_EMPTY_"
+    },
+    "duplicate": {
+      "prefix": "QA_CE_DUP_",
+      "description": "Claim event for duplicate test"
+    }
+  },
+  "search": {
+    "prefix": "QA_CE_SEARCH_",
+    "description": "Claim event for search test"
+  },
+  "edit": {
+    "positive": {
+      "prefix": "QA_CE_EDIT_",
+      "description": "Before edit",
+      "updatedDescription": "After edit",
+      "updatedSuffix": "_UPDATED"
+    },
+    "required": {
+      "prefix": "QA_CE_EDIT_REQ_",
+      "description": "Edit required test"
+    }
+  },
+  "delete": {
+    "positive": {
+      "prefix": "QA_CE_DEL_",
+      "description": "Claim event for delete test"
+    }
+  }
+}

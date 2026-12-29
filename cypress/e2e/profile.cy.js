@@ -1,4 +1,4 @@
-﻿import ProfilePage from '../pages/ProfilePage';
+﻿import ProfilePage from '../support/pages/ProfilePage';
 
 describe('OrangeHRM Profile Tests', () => {
   const profilePage = new ProfilePage();
@@ -13,10 +13,12 @@ describe('OrangeHRM Profile Tests', () => {
   });
 
   it('change password functionality', () => {
-    profilePage.updatePassword('admin123', 'Admin@123', 'Admin@123');
+    profilePage.updatePassword('admin123', 'Qwerty@123', 'Qwerty@123');
     cy.url().should('include', '/index');
 
-    profilePage.updatePassword('Admin@123', 'admin123', 'admin123');
-    cy.url().should('include', '/index');
+    profilePage.logout();
+    cy.url().should('include', '/auth/login');
+
+    cy.login('Admin', 'Qwerty@123');
   });
 });

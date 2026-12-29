@@ -1,3 +1,5 @@
+import { waitFor } from '../../utils/intercept';
+
 class JobTitlesPage {
   addButton = "//button[normalize-space()='Add']";
   jobTitleInput = "//label[text()='Job Title']/../following-sibling::div//input";
@@ -65,7 +67,7 @@ class JobTitlesPage {
     this.clickAdd();
     this.fillJobTitleForm({ title, description, note });
     this.clickSave();
-    cy.wait('@loadJobTitles');
+    waitFor('@loadJobTitles');
     this.waitForListPage();
   }
 
@@ -73,14 +75,14 @@ class JobTitlesPage {
     this.clickEdit(title);
     this.fillJobTitleForm({ title: newTitle, description, note });
     this.clickSave();
-    cy.wait('@loadJobTitles');
+    waitFor('@loadJobTitles');
     this.waitForListPage();
   }
 
   deleteJobTitle(title) {
     this.clickDelete(title);
     this.confirmDelete();
-    cy.wait('@loadJobTitles');
+    waitFor('@loadJobTitles');
   }
 
   assertJobTitleVisible(title) {
@@ -98,7 +100,7 @@ class JobTitlesPage {
         cy.get('.oxd-pagination-page-item--page')
           .filter((_, el) => el.innerText.trim() === '1')
           .click();
-        cy.wait('@loadJobTitles');
+        waitFor('@loadJobTitles');
       }
     });
   }
@@ -126,7 +128,7 @@ class JobTitlesPage {
 
         if (next.length) {
           cy.wrap(next).click();
-          cy.wait('@loadJobTitles');
+          waitFor('@loadJobTitles');
           checkPage();
           return;
         }

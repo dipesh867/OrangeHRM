@@ -1,6 +1,7 @@
 ﻿import AdminActions from '../../../support/actions/AdminActions';
-import JobTitlesPage from '../../../pages/Admin/JobTitlesPage';
+import JobTitlesPage from '../../../support/pages/Admin/JobTitlesPage';
 import data from '../../../fixtures/jobTitles.json';
+import { waitFor } from '../../../support/utils/intercept';
 
 describe('Admin - Job Titles', () => {
   const adminActions = new AdminActions();
@@ -10,7 +11,7 @@ describe('Admin - Job Titles', () => {
   beforeEach(() => {
     jobTitlesPage.interceptList();
     adminActions.goToJobTitles();
-    cy.wait('@loadJobTitles');
+    waitFor('@loadJobTitles');
   });
 
   describe('Add Job Title', () => {
